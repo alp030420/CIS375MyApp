@@ -1,0 +1,14 @@
+# users: Stores core profile data
+id ((Primary Key), name email, department_id (Foreign Key), role (Learner,Admin)
+
+# courses:The catalog of avilable materials 
+([(id (PK), title, description, category_id (FK), is_mandatory (Boolean))]
+
+# modules: For tracking progress at a more granular level within a course
+id (PK), course_id (FK), title, order_index
+
+#enrollments: The "Juntion Table" that links users to courses and tracks their overall status 
+id(PK), user_id (FK), course_id (FK), status (Not Started, In Progress, Completed), enrollment_date, completion_date
+
+#Progress Tracking(Fine-Grained)
+user_id (FK), module_id (FK), is completed (Boolean), last_accessed_at
